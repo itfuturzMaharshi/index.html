@@ -1,0 +1,3060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-GSM - Premium iPhone Collection</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1d1d1f;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Apple-inspired Card Styles */
+        .apple-card {
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+
+        .apple-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+            border-color: rgba(0, 125, 250, 0.2);
+        }
+
+        /* Header */
+        header {
+            background: rgba(251, 251, 253, 0.8);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1d1d1f;
+            letter-spacing: -1px;
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links li {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1d1d1f;
+            font-weight: 400;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .nav-links a:hover {
+            color: #007aff;
+            background: rgba(0, 122, 255, 0.08);
+        }
+
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: #1d1d1f;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, #2a2a2a 0%, #000000 70%);
+        }
+
+        /* Premium Connection Animation */
+        .world-connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .connection-line {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, #007aff, transparent);
+            height: 1px;
+            opacity: 0.4;
+            animation: connectionMove 12s linear infinite;
+        }
+
+        .connection-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #007aff;
+            border-radius: 50%;
+            box-shadow: 0 0 15px rgba(0, 122, 255, 0.8);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes connectionMove {
+            0% { transform: translateX(-100%); opacity: 0; }
+            50% { opacity: 0.4; }
+            100% { transform: translateX(100vw); opacity: 0; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.8); }
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .hero-left {
+            color: #ffffff;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            line-height: 1.08;
+            opacity: 0;
+            transform: translateY(50px);
+            letter-spacing: -0.05em;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            color: #a1a1a6;
+            margin-bottom: 2.5rem;
+            line-height: 1.5;
+            opacity: 0;
+            transform: translateY(50px);
+            font-weight: 400;
+        }
+
+        /* Premium iPhone Showcase */
+        .hero-iphone-display {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 700px;
+            perspective: 1500px;
+        }
+
+        .hero-showcase-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main iPhone Display */
+        .hero-main-phone {
+            position: relative;
+            width: 350px;
+            height: 550px;
+            transform: rotateY(-2deg) rotateX(1deg);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 10;
+        }
+
+        .hero-main-phone:hover {
+            transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+        }
+
+        .hero-phone-screen {
+            width: 100%;
+            height: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(0, 122, 255, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            background: transparent;
+        }
+
+        .hero-screen-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: transparent;
+        }
+
+        .hero-screen-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .hero-screen-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 30px;
+            background: transparent;
+        }
+
+        /* Background Phones Stack */
+        .hero-bg-phones {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg-phone {
+            position: absolute;
+            width: 260px;
+            height: 520px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 45px;
+            opacity: 0.6;
+            transition: all 1s ease;
+        }
+
+        .hero-bg-phone:nth-child(1) {
+            right: -80px;
+            top: 30px;
+            transform: rotateY(30deg) rotateZ(3deg);
+            animation: float1 8s ease-in-out infinite;
+        }
+
+        .hero-bg-phone:nth-child(2) {
+            left: -80px;
+            top: 70px;
+            transform: rotateY(-30deg) rotateZ(-2deg);
+            animation: float2 8s ease-in-out infinite 3s;
+        }
+
+        .hero-bg-phone:nth-child(3) {
+            right: -60px;
+            bottom: 50px;
+            transform: rotateY(25deg) rotateZ(-1deg);
+            animation: float3 8s ease-in-out infinite 6s;
+            opacity: 0.4;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: rotateY(30deg) rotateZ(3deg) translateY(0px); }
+            50% { transform: rotateY(30deg) rotateZ(3deg) translateY(-15px); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: rotateY(-30deg) rotateZ(-2deg) translateY(0px); }
+            50% { transform: rotateY(-30deg) rotateZ(-2deg) translateY(-20px); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: rotateY(25deg) rotateZ(-1deg) translateY(0px); }
+            50% { transform: rotateY(25deg) rotateZ(-1deg) translateY(-10px); }
+        }
+
+        /* Slide Navigation */
+        .hero-slide-nav {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 15;
+        }
+
+        .hero-slide-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+        }
+
+        .hero-slide-dot.active {
+            background: #007aff;
+            transform: scale(1.4);
+            box-shadow: 0 0 20px rgba(0, 122, 255, 0.6);
+        }
+
+        .hero-slide-dot:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.6);
+            transform: scale(1.2);
+        }
+
+        /* Floating Elements */
+        .hero-floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-floating-chip {
+            position: absolute;
+            background: rgba(0, 122, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 122, 255, 0.3);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 0.85rem;
+            color: #007aff;
+            font-weight: 600;
+            animation: floatChip 6s ease-in-out infinite;
+        }
+
+        .hero-floating-chip:nth-child(1) {
+            top: 15%;
+            left: 8%;
+            animation-delay: 0s;
+        }
+
+        .hero-floating-chip:nth-child(2) {
+            top: 65%;
+            right: 12%;
+            animation-delay: 3s;
+        }
+
+        .hero-floating-chip:nth-child(3) {
+            bottom: 25%;
+            left: 12%;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes floatChip {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-20px) rotate(3deg); opacity: 1; }
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            background: #007aff;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px rgba(0, 122, 255, 0.4);
+            opacity: 0;
+            transform: translateY(50px);
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 122, 255, 0.5);
+            background: #0056d6;
+        }
+
+        .cta-button i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .cta-button:hover i {
+            transform: translateX(4px);
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .metric-item {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .metric-number {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .metric-label {
+            color: #a1a1a6;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mission Section */
+        .mission {
+            padding: 10rem 0;
+            background: #fbfbfd;
+            position: relative;
+        }
+
+        .mission-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mission-text {
+            order: 2;
+        }
+
+        .mission-visual {
+            order: 1;
+        }
+
+        .mission-text h2 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: #1d1d1f;
+            position: relative;
+            opacity: 0;
+            transform: translateX(-100px);
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+        }
+
+        .mission-text h2::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #007aff;
+            border-radius: 2px;
+        }
+
+        .mission-text p {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #6e6e73;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            transform: translateX(-100px);
+            font-weight: 400;
+        }
+
+        /* Premium Feature List */
+        .mission-features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .feature-list-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .feature-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list-item:hover {
+            padding-left: 15px;
+            background: rgba(0, 122, 255, 0.02);
+            border-radius: 16px;
+            margin: 0 -15px;
+            padding-right: 15px;
+        }
+
+        .feature-list-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #007aff, #0056d6);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .feature-list-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: #1d1d1f;
+        }
+
+        .feature-list-content p {
+            font-size: 1.05rem;
+            color: #6e6e73;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Premium iPhone Showcase */
+        .mission-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        .iphone-showcase {
+            position: relative;
+            width: 500px;
+            height: 600px;
+        }
+
+        .iphone-showcase-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: translateX(100%) rotateY(30deg);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: #ffffff;
+            border-radius: 30px;
+            padding: 3rem;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+
+        .iphone-showcase-slide.active {
+            opacity: 1;
+            transform: translateX(0) rotateY(0deg);
+        }
+
+        .iphone-showcase-slide img {
+            width: 350px;
+            height: 450px;
+            object-fit: contain;
+            border-radius: 25px;
+            margin-bottom: 2rem;
+        }
+
+        .iphone-showcase-info h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            color: #1d1d1f;
+            font-weight: 700;
+        }
+
+        .iphone-showcase-info p {
+            font-size: 1.1rem;
+            color: #6e6e73;
+            font-weight: 500;
+        }
+
+        /* UPDATED TEAM SECTION - FROM REFERENCE CODE */
+        .team {
+            padding: 10rem 0;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .team-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .team h2 {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #1d1d1f;
+            opacity: 0;
+            transform: translateY(50px);
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+        }
+
+        .team-subtitle {
+            font-size: 1.3rem;
+            color: #6e6e73;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            background: #1a1a1a;
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(80px);
+            cursor: pointer;
+            color: white;
+        }
+
+        .team-member:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            position: relative;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .team-member:hover .member-avatar img {
+            transform: scale(1.1);
+        }
+
+        .member-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .member-quote {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .member-details {
+            margin-top: auto;
+        }
+
+        .member-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            color: #ffffff;
+        }
+
+        .member-role {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .company-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #007aff;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* COMPLETELY REDESIGNED TESTIMONIALS SECTION - APPLE-INSPIRED */
+        .testimonials {
+            padding: 12rem 0;
+            background: #f5f5f7;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(0, 122, 255, 0.03) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(0, 122, 255, 0.02) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .testimonials-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonials-hero {
+            text-align: center;
+            margin-bottom: 8rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .testimonials-hero h2 {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: #1d1d1f;
+            letter-spacing: -0.05em;
+            line-height: 1.02;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .testimonials-hero .hero-subtitle {
+            font-size: 1.6rem;
+            color: #6e6e73;
+            line-height: 1.5;
+            font-weight: 400;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Apple-Style Feature Grid */
+        .trust-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 8rem;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .trust-feature {
+            background: #ffffff;
+            padding: 3rem 2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trust-feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #007aff, #00a8ff);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .trust-feature:hover::before {
+            transform: scaleX(1);
+        }
+
+        .trust-feature:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border-color: rgba(0, 122, 255, 0.1);
+        }
+
+        .trust-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #007aff, #00a8ff);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2.2rem;
+        }
+
+        .trust-metric {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: #007aff;
+            margin-bottom: 0.8rem;
+            line-height: 1;
+        }
+
+        .trust-label {
+            font-size: 1.1rem;
+            color: #1d1d1f;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .trust-description {
+            font-size: 0.9rem;
+            color: #6e6e73;
+            line-height: 1.4;
+        }
+
+        /* Premium Customer Stories */
+        .customer-stories {
+            background: #ffffff;
+            border-radius: 32px;
+            padding: 5rem 4rem;
+            margin: 0 auto;
+            max-width: 1200px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.06);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .stories-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .stories-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 1rem;
+        }
+
+        .stories-subtitle {
+            font-size: 1.2rem;
+            color: #6e6e73;
+            font-weight: 400;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+
+        .customer-story {
+            background: #f8f9fa;
+            padding: 3rem 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .customer-story:hover {
+            transform: translateY(-5px);
+            background: #ffffff;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+        }
+
+        .story-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .customer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 1rem;
+            border: 2px solid #ffffff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .customer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .customer-details h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 0.3rem;
+        }
+
+        .customer-location {
+            font-size: 0.9rem;
+            color: #007aff;
+            font-weight: 600;
+        }
+
+        .story-rating {
+            display: flex;
+            gap: 0.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .story-rating i {
+            color: #ff9500;
+            font-size: 0.9rem;
+        }
+
+        .story-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #424245;
+            font-style: italic;
+            position: relative;
+        }
+
+        .story-text::before {
+            content: '"';
+            font-size: 4rem;
+            color: rgba(0, 122, 255, 0.1);
+            position: absolute;
+            top: -20px;
+            left: -10px;
+            font-family: serif;
+        }
+
+        /* Global Trust Indicators */
+        .global-trust {
+            margin-top: 6rem;
+            text-align: center;
+        }
+
+        .trust-stats {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 6rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-stat {
+            text-align: center;
+            position: relative;
+        }
+
+        .trust-stat::after {
+            content: '';
+            position: absolute;
+            right: -3rem;
+            top: 50%;
+            width: 1px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.1);
+            transform: translateY(-50%);
+        }
+
+        .trust-stat:last-child::after {
+            display: none;
+        }
+
+        .trust-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #007aff;
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .trust-text {
+            font-size: 1rem;
+            color: #6e6e73;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* NEWS SECTION - CLEAN GRID LAYOUT */
+        .news {
+            padding: 12rem 0;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .news-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .news h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: #1d1d1f;
+            opacity: 0;
+            transform: translateY(50px);
+            letter-spacing: -0.04em;
+            line-height: 1.02;
+        }
+
+        .news-subtitle {
+            font-size: 1.2rem;
+            color: #86868b;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .news-card {
+            background: #ffffff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.1),
+                0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(60px);
+            display: flex;
+            flex-direction: column;
+            height: 420px;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 25px -5px rgba(0, 0, 0, 0.1),
+                0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: rgba(0, 122, 255, 0.1);
+        }
+
+        .news-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            background: #f8f9fa;
+        }
+
+        .news-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover .news-image img {
+            transform: scale(1.05);
+        }
+
+        .news-category {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #007aff;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: capitalize;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 122, 255, 0.25);
+        }
+
+        .news-content {
+            padding: 1.5rem 1.25rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .news-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #1d1d1f;
+            line-height: 1.4;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .news-author {
+            color: #86868b;
+            font-size: 0.875rem;
+            font-weight: 400;
+        }
+
+        .news-date {
+            color: #007aff;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .load-more-section {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .load-more-btn {
+            background: #007aff;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.2);
+        }
+
+        .load-more-btn:hover {
+            background: #0056d6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 122, 255, 0.3);
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 10rem 0;
+            background: #f5f5f7;
+            position: relative;
+        }
+
+        .faq h2 {
+            text-align: center;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 4rem;
+            color: #1d1d1f;
+            position: relative;
+            z-index: 2;
+            opacity: 0;
+            transform: translateY(50px);
+            letter-spacing: -0.04em;
+            line-height: 1.05;
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .faq-item {
+            background: #ffffff;
+            border-radius: 18px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        .faq-item:hover {
+            border-color: rgba(0, 122, 255, 0.2);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .faq-question {
+            padding: 2rem 2.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #1d1d1f;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 122, 255, 0.04);
+        }
+
+        .faq-answer {
+            padding: 0 2.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            color: #6e6e73;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 2rem 2.5rem;
+            max-height: 250px;
+        }
+
+        .faq-icon {
+            transition: transform 0.4s ease;
+            color: #007aff;
+            font-size: 1.2rem;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* REDESIGNED FOOTER - BASED ON REFERENCE */
+        footer {
+            background: #ffffff;
+            position: relative;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background: #1a1a1a;
+            padding: 4rem 0;
+        }
+
+        .newsletter-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .newsletter-content h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 8px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-input {
+            background: transparent;
+            border: none;
+            padding: 16px 24px;
+            color: #ffffff;
+            font-size: 1rem;
+            border-radius: 12px;
+            min-width: 320px;
+            outline: none;
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-button {
+            background: #007aff;
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-button:hover {
+            background: #0056d6;
+            transform: translateY(-1px);
+        }
+
+        /* Main Footer */
+        .main-footer {
+            background: #f8f9fa;
+            padding: 6rem 0 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #6e6e73;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-column ul li a:hover {
+            color: #007aff;
+            padding-left: 4px;
+        }
+
+        /* Footer Bottom Section */
+        .footer-bottom-section {
+            background: #1d1d1f;
+            padding: 2.5rem 0;
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .language-selector {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #f5f5f7;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .language-selector i {
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-links a {
+            width: 44px;
+            height: 44px;
+            background: #2d2d2f;
+            color: #f5f5f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(245, 245, 247, 0.1);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .social-links a:hover {
+            background: #007aff;
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        .compliance-badges {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .compliance-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(245, 245, 247, 0.1);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(245, 245, 247, 0.1);
+        }
+
+        .compliance-badge i {
+            color: #34d399;
+            font-size: 1.4rem;
+        }
+
+        .badge-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge-title {
+            color: #f5f5f7;
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1;
+        }
+
+        .badge-subtitle {
+            color: #a1a1a6;
+            font-size: 0.75rem;
+            line-height: 1;
+        }
+
+        .copyright-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(245, 245, 247, 0.1);
+        }
+
+        .copyright-section p {
+            color: #6e6e73;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .legal-links {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .legal-links a {
+            color: #007aff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .legal-links a:hover {
+            color: #0056d6;
+        }
+
+        .legal-links span {
+            color: #6e6e73;
+            font-size: 0.9rem;
+        }
+
+        .newsletter-content h3, .newsletter-form {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .footer-column {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .footer-left, .footer-center, .footer-right {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .copyright-section {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        /* Scroll Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: #007aff;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 1000;
+            box-shadow: 0 8px 25px rgba(0, 122, 255, 0.3);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(0, 122, 255, 0.4);
+            background: #0056d6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            
+            .trust-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .stories-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+            
+            .newsletter-content {
+                flex-direction: column;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .newsletter-input {
+                min-width: 280px;
+            }
+
+            /* News section - still 3 cards on tablet */
+            .news-card {
+                min-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .hero-content,
+            .mission-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 4rem;
+            }
+
+            .hero-metrics {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: rgba(251, 251, 253, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 1rem;
+                border-top: 1px solid rgba(0, 0, 0, 0.04);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .newsletter-input {
+                min-width: auto;
+            }
+
+            .trust-features {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .trust-stats {
+                gap: 3rem;
+                flex-direction: column;
+            }
+
+            .trust-stat::after {
+                display: none;
+            }
+
+            .hero-main-phone {
+                width: 260px;
+                height: 450px;
+            }
+
+            .testimonials-hero h2,
+            .mission-text h2,
+            .team h2,
+            .news h2,
+            .faq h2 {
+                font-size: 2.8rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .compliance-badges {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .copyright-section {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            /* Mobile news section - 1 card at a time */
+            .news-slider-container {
+                max-width: 100%;
+            }
+
+            .news-card {
+                flex: 0 0 100%;
+                min-width: 100%;
+                margin-right: 0;
+            }
+
+            .news-slider {
+                gap: 0;
+            }
+
+            .news-controls {
+                margin-top: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <header>
+        <nav class="container">
+            <div class="logo">X-GSM</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#mission">About</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        
+        <!-- Premium Connection Animation -->
+        <div class="world-connections">
+            <div class="connection-line" style="top: 15%; width: 300px; animation-delay: 0s;"></div>
+            <div class="connection-line" style="top: 35%; width: 400px; animation-delay: 3s;"></div>
+            <div class="connection-line" style="top: 55%; width: 250px; animation-delay: 6s;"></div>
+            <div class="connection-line" style="top: 75%; width: 350px; animation-delay: 9s;"></div>
+            
+            <div class="connection-dot" style="top: 20%; left: 10%;"></div>
+            <div class="connection-dot" style="top: 60%; left: 80%; animation-delay: 1.5s;"></div>
+            <div class="connection-dot" style="top: 40%; left: 90%; animation-delay: 3s;"></div>
+            <div class="connection-dot" style="top: 80%; left: 15%; animation-delay: 4.5s;"></div>
+            <div class="connection-dot" style="top: 30%; left: 70%; animation-delay: 6s;"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <h1>Premium iPhone Collection</h1>
+                    <p>Discover the world's finest selection of authentic iPhones. From the latest iPhone 15 Pro Max to classic models, we offer certified genuine devices with worldwide delivery and premium customer service.</p>
+                    <a href="#mission" class="cta-button">Explore Collection <i class="fas fa-arrow-right"></i></a>
+                    
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <div class="metric-number" data-count="25">0</div>
+                            <div class="metric-label">Countries</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-number" data-count="50">0</div>
+                            <div class="metric-label">K+ Customers</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-number" data-count="100">0</div>
+                            <div class="metric-label">K+ Devices</div>
+                        </div>
+                        <div class="metric-item">
+                            <div class="metric-number" data-count="99">0</div>
+                            <div class="metric-label">% Genuine</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium iPhone Showcase -->
+                <div class="hero-iphone-display">
+                    <div class="hero-showcase-container">
+                        <!-- Floating Elements -->
+                        <div class="hero-floating-elements">
+                            <div class="hero-floating-chip">100% Authentic</div>
+                            <div class="hero-floating-chip">Premium Quality</div>
+                            <div class="hero-floating-chip">Global Delivery</div>
+                        </div>
+                        
+                        <!-- Background Phones -->
+                        <div class="hero-bg-phones">
+                            <div class="hero-bg-phone"></div>
+                            <div class="hero-bg-phone"></div>
+                            <div class="hero-bg-phone"></div>
+                        </div>
+                        
+                        <!-- Main iPhone Display -->
+                        <div class="hero-main-phone">
+                            <div class="hero-phone-screen">
+                                <div class="hero-screen-slide active">
+                                    <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="iPhone 15 Pro Max">
+                                </div>
+                                <div class="hero-screen-slide">
+                                    <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="iPhone 15 Pro">
+                                </div>
+                                <div class="hero-screen-slide">
+                                    <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="iPhone 14 Pro Max">
+                                </div>
+                                <div class="hero-screen-slide">
+                                    <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="iPhone 14">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide Navigation -->
+                        <div class="hero-slide-nav">
+                            <div class="hero-slide-dot active" data-slide="0"></div>
+                            <div class="hero-slide-dot" data-slide="1"></div>
+                            <div class="hero-slide-dot" data-slide="2"></div>
+                            <div class="hero-slide-dot" data-slide="3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission" id="mission">
+        <div class="container">
+            <div class="mission-content">
+                <div class="mission-text">
+                    <h2>Our Mission</h2>
+                    <p>We are dedicated to providing the world's most authentic and premium iPhone collection. Our commitment to quality, authenticity, and customer satisfaction has made us a trusted partner for iPhone enthusiasts worldwide.</p>
+                    
+                    <!-- Premium Feature List -->
+                    <div class="mission-features-list">
+                        <div class="feature-list-item">
+                            <div class="feature-list-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="feature-list-content">
+                                <h3>100% Authentic Guarantee</h3>
+                                <p>Every device is thoroughly verified and comes with authenticity certification</p>
+                            </div>
+                        </div>
+                        <div class="feature-list-item">
+                            <div class="feature-list-icon">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div class="feature-list-content">
+                                <h3>Global Reach</h3>
+                                <p>Delivering premium iPhones to customers in 25+ countries worldwide</p>
+                            </div>
+                        </div>
+                        <div class="feature-list-item">
+                            <div class="feature-list-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-list-content">
+                                <h3>Premium Security</h3>
+                                <p>Advanced security measures for safe and secure transactions</p>
+                            </div>
+                        </div>
+                        <div class="feature-list-item">
+                            <div class="feature-list-icon">
+                                <i class="fas fa-headset"></i>
+                            </div>
+                            <div class="feature-list-content">
+                                <h3>Expert Support</h3>
+                                <p>24/7 customer support with dedicated iPhone specialists</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Premium iPhone Showcase -->
+                <div class="mission-visual">
+                    <div class="iphone-showcase">
+                        <div class="iphone-showcase-slide active">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-max-finish-select-202309-6-7inch-naturaltitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692845702718" alt="iPhone 15 Pro Max">
+                            <div class="iphone-showcase-info">
+                                <h3>iPhone 15 Pro Max</h3>
+                                <p>Titanium. So Strong. So Light. So Pro.</p>
+                            </div>
+                        </div>
+                        <div class="iphone-showcase-slide">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-15-pro-finish-select-202309-6-1inch-bluetitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692845699311" alt="iPhone 15 Pro">
+                            <div class="iphone-showcase-info">
+                                <h3>iPhone 15 Pro</h3>
+                                <p>Titanium Design with A17 Pro Chip</p>
+                            </div>
+                        </div>
+                        <div class="iphone-showcase-slide">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-pro-finish-select-202209-6-7inch-deeppurple?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1661027851972" alt="iPhone 14 Pro Max">
+                            <div class="iphone-showcase-info">
+                                <h3>iPhone 14 Pro Max</h3>
+                                <p>Dynamic Island Meets Pro Performance</p>
+                            </div>
+                        </div>
+                        <div class="iphone-showcase-slide">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-14-finish-select-202209-6-1inch-purple?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1661027851972" alt="iPhone 14">
+                            <div class="iphone-showcase-info">
+                                <h3>iPhone 14</h3>
+                                <p>Big and Bigger. With All-Day Battery Life</p>
+                            </div>
+                        </div>
+                        <div class="iphone-showcase-slide">
+                            <img src="https://store.storeimages.cdn-apple.com/4982/as-images.apple.com/is/iphone-13-pro-family-hero?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1631652313944" alt="iPhone 13 Pro">
+                            <div class="iphone-showcase-info">
+                                <h3>iPhone 13 Pro</h3>
+                                <p>ProMotion Technology for Fluid Scrolling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UPDATED TEAM SECTION - FROM REFERENCE CODE -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="team-header">
+                <h2>Meet Our Expert Team</h2>
+                <p class="team-subtitle">Passionate professionals dedicated to bringing you the world's finest authentic iPhone collection with exceptional service and expertise.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Hozan Ali">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-quote">"gsmfeed has made collaboration really easy."</div>
+                        <div class="member-details">
+                            <div class="member-name">Hozan Ali</div>
+                            <div class="member-role">Sales Manager</div>
+                            <div class="company-logo">
+                                <span>●●●</span> PCS wireless
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Imran Haidar">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-quote">"Mobile-friendly platform the industry needed."</div>
+                        <div class="member-details">
+                            <div class="member-name">Imran Haidar</div>
+                            <div class="member-role">CEO</div>
+                            <div class="company-logo">
+                                <i class="fas fa-mobile-alt"></i> GLP WIRELESS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Saeed">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-quote">"gsmfeed is unique in what they do."</div>
+                        <div class="member-details">
+                            <div class="member-name">Saeed</div>
+                            <div class="member-role">CEO</div>
+                            <div class="company-logo">
+                                <i class="fas fa-signal"></i> UNIVERSAL TELECOM
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Ashutosh Bhatla">
+                    </div>
+                    <div class="member-info">
+                        <div class="member-quote">"Modern platform with unique industry features."</div>
+                        <div class="member-details">
+                            <div class="member-name">Ashutosh Bhatla</div>
+                            <div class="member-role">General Manager</div>
+                            <div class="company-logo">
+                                <span>●</span> Sunstrike
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPLETELY REDESIGNED TESTIMONIALS SECTION - APPLE-INSPIRED -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="testimonials-container">
+                <!-- Apple-Style Hero -->
+                <div class="testimonials-hero">
+                    <h2>Trusted Worldwide</h2>
+                    <p class="hero-subtitle">Over 50,000+ satisfied customers across 25+ countries choose X-GSM for authentic premium iPhones. Experience the difference that quality, authenticity, and exceptional service make.</p>
+                </div>
+                
+                <!-- Apple-Style Feature Grid -->
+                <div class="trust-features">
+                    <div class="trust-feature">
+                        <div class="trust-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="trust-metric">25+</div>
+                        <div class="trust-label">Countries Served</div>
+                        <div class="trust-description">Global reach with secure delivery</div>
+                    </div>
+                    <div class="trust-feature">
+                        <div class="trust-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="trust-metric">50K+</div>
+                        <div class="trust-label">Happy Customers</div>
+                        <div class="trust-description">Satisfied iPhone enthusiasts worldwide</div>
+                    </div>
+                    <div class="trust-feature">
+                        <div class="trust-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="trust-metric">100K+</div>
+                        <div class="trust-label">Devices Sold</div>
+                        <div class="trust-description">Premium authentic iPhones delivered</div>
+                    </div>
+                    <div class="trust-feature">
+                        <div class="trust-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="trust-metric">4.9★</div>
+                        <div class="trust-label">Average Rating</div>
+                        <div class="trust-description">Exceptional customer satisfaction</div>
+                    </div>
+                </div>
+
+                <!-- Premium Customer Stories -->
+                <div class="customer-stories">
+                    <div class="stories-header">
+                        <h3 class="stories-title">What Our Customers Say</h3>
+                        <p class="stories-subtitle">Real stories from iPhone enthusiasts who trust X-GSM for authentic premium devices</p>
+                    </div>
+                    
+                    <div class="stories-grid">
+                        <div class="customer-story">
+                            <div class="story-header">
+                                <div class="customer-avatar">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="David Thompson">
+                                </div>
+                                <div class="customer-details">
+                                    <h4>David Thompson</h4>
+                                    <div class="customer-location">Tech Entrepreneur, USA</div>
+                                </div>
+                            </div>
+                            <div class="story-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="story-text">Outstanding service! Received my iPhone 15 Pro Max in perfect condition. The authentication process gave me complete confidence in my purchase. Truly premium experience.</p>
+                        </div>
+
+                        <div class="customer-story">
+                            <div class="story-header">
+                                <div class="customer-avatar">
+                                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Maria Santos">
+                                </div>
+                                <div class="customer-details">
+                                    <h4>Maria Santos</h4>
+                                    <div class="customer-location">Designer, Spain</div>
+                                </div>
+                            </div>
+                            <div class="story-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="story-text">X-GSM exceeded my expectations. Fast delivery, authentic device, and exceptional customer support. The quality is exactly what Apple intended. Will definitely purchase again!</p>
+                        </div>
+
+                        <div class="customer-story">
+                            <div class="story-header">
+                                <div class="customer-avatar">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="James Wilson">
+                                </div>
+                                <div class="customer-details">
+                                    <h4>James Wilson</h4>
+                                    <div class="customer-location">Business Owner, UK</div>
+                                </div>
+                            </div>
+                            <div class="story-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="story-text">The most professional iPhone retailer I've encountered. Premium quality, authentic devices, and world-class customer service. Apple would be proud of this experience.</p>
+                        </div>
+                    </div>
+
+                    <!-- Global Trust Indicators -->
+                    <div class="global-trust">
+                        <div class="trust-stats">
+                            <div class="trust-stat">
+                                <div class="trust-number">100%</div>
+                                <div class="trust-text">Authentic Guarantee</div>
+                            </div>
+                            <div class="trust-stat">
+                                <div class="trust-number">24/7</div>
+                                <div class="trust-text">Expert Support</div>
+                            </div>
+                            <div class="trust-stat">
+                                <div class="trust-number">99%</div>
+                                <div class="trust-text">Satisfaction Rate</div>
+                            </div>
+                            <div class="trust-stat">
+                                <div class="trust-number">Fast</div>
+                                <div class="trust-text">Global Delivery</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWS SECTION - CLEAN GRID LAYOUT -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="news-header">
+                <h2>Latest news</h2>
+                <p class="news-subtitle">Stay updated with the latest iPhone news, technology trends, and industry insights from around the world.</p>
+            </div>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="iPhone 17 Pro">
+                        <div class="news-category">Apple</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-title">Apple Unveils iPhone 17 Series: A New Era of Innovation</div>
+                        <div class="news-meta">
+                            <div class="news-author">MuJeez TP</div>
+                            <div class="news-date">Sep 10, 2025</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="IFA Berlin 2025">
+                        <div class="news-category">Events</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-title">IFA Berlin 2025: The Biggest Consumer Electronics Event</div>
+                        <div class="news-meta">
+                            <div class="news-author">MuJeez TP</div>
+                            <div class="news-date">Aug 25, 2025</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="iPhone 17 Colors">
+                        <div class="news-category">Apple</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-title">iPhone 17 Series Color Lineup Leaked - Here's Your First Look!</div>
+                        <div class="news-meta">
+                            <div class="news-author">MuJeez TP</div>
+                            <div class="news-date">Aug 13, 2025</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="WhatsApp iPad">
+                        <div class="news-category">Smartphones</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-title">WhatsApp Debuts Official iPad App After 15-Year Wait</div>
+                        <div class="news-meta">
+                            <div class="news-author">MuJeez TP</div>
+                            <div class="news-date">Jun 25, 2025</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Tech News">
+                        <div class="news-category">Technology</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-title">The Future of Mobile Technology: AI Integration in Smartphones</div>
+                        <div class="news-meta">
+                            <div class="news-author">MuJeez TP</div>
+                            <div class="news-date">Jun 15, 2025</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="5G Technology">
+                        <div class="news-category">Technology</div>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-title">5G Networks Reach Global Milestone with 2 Billion Connections</div>
+                        <div class="news-meta">
+                            <div class="news-author">MuJeez TP</div>
+                            <div class="news-date">May 30, 2025</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more-section">
+                <button class="load-more-btn">View All Articles</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do you ensure all iPhones are 100% authentic?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Every iPhone undergoes a comprehensive multi-layer authentication process including IMEI verification, hardware inspection, software validation, and authenticity certification. We guarantee 100% genuine devices with full documentation and warranties.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What countries do you ship to?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We currently ship to 25+ countries worldwide including USA, Canada, UK, Germany, France, Spain, Australia, Japan, and many more. All shipments include tracking, insurance, and secure packaging for safe delivery.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What warranty do you provide with iPhones?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        All new iPhones come with Apple's standard 1-year limited warranty. Refurbished devices include our own comprehensive warranty coverage. We also offer extended warranty options for additional peace of mind.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How long does shipping take?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Express shipping typically takes 2-5 business days depending on your location. All shipments include real-time tracking and are fully insured. We also offer expedited delivery options for urgent orders.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Do you offer customer support after purchase?</span>
+                        <i class="fas fa-plus faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Our dedicated team of iPhone specialists provides 24/7 customer support for technical questions, setup assistance, and any issues you might encounter. We're committed to ensuring your complete satisfaction.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <!-- Newsletter Subscription -->
+        <div class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h3>Subscribe to our newsletter</h3>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Email address" class="newsletter-input">
+                        <button type="submit" class="newsletter-button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Footer Content -->
+        <div class="main-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <!-- X-GSM Column -->
+                    <div class="footer-column">
+                        <h3>X-GSM</h3>
+                        <ul>
+                            <li><a href="#">Premium Collection</a></li>
+                            <li><a href="#">iPhone Gallery</a></li>
+                            <li><a href="#">Authentication</a></li>
+                            <li><a href="#">Global Network</a></li>
+                            <li><a href="#">Expert Reviews</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Services Column -->
+                    <div class="footer-column">
+                        <h3>Services</h3>
+                        <ul>
+                            <li><a href="#">Device Verification</a></li>
+                            <li><a href="#">Global Shipping</a></li>
+                            <li><a href="#">Quality Check</a></li>
+                            <li><a href="#">Customer Care</a></li>
+                            <li><a href="#">Warranty Support</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- About Column -->
+                    <div class="footer-column">
+                        <h3>About</h3>
+                        <ul>
+                            <li><a href="#">About X-GSM</a></li>
+                            <li><a href="#">Security</a></li>
+                            <li><a href="#">Our Story</a></li>
+                            <li><a href="#">Partners</a></li>
+                            <li><a href="#">Certifications</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Explore Column -->
+                    <div class="footer-column">
+                        <h3>Explore</h3>
+                        <ul>
+                            <li><a href="#">Latest Releases</a></li>
+                            <li><a href="#">iPhone Events</a></li>
+                            <li><a href="#">Tech News</a></li>
+                            <li><a href="#">Apple Updates</a></li>
+                            <li><a href="#">Industry Insights</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Links Column -->
+                    <div class="footer-column">
+                        <h3>Links</h3>
+                        <ul>
+                            <li><a href="#">Help Center</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                            <li><a href="#">Member Login</a></li>
+                            <li><a href="#">Join Now</a></li>
+                            <li><a href="#">Support</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom-section">
+            <div class="container">
+                <div class="footer-bottom-content">
+                    <div class="footer-left">
+                        <div class="language-selector">
+                            <i class="fas fa-globe"></i>
+                            <span>English</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-center">
+                        <div class="social-links">
+                            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-right">
+                        <div class="compliance-badges">
+                            <div class="compliance-badge">
+                                <i class="fas fa-shield-alt"></i>
+                                <div class="badge-text">
+                                    <span class="badge-title">SSL</span>
+                                    <span class="badge-subtitle">Secured</span>
+                                </div>
+                            </div>
+                            <div class="compliance-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <div class="badge-text">
+                                    <span class="badge-title">100%</span>
+                                    <span class="badge-subtitle">Authentic</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="copyright-section">
+                    <p>Copyright © 2025 X-GSM FZCO, All rights reserved.</p>
+                    <div class="legal-links">
+                        <a href="#">Terms of Service</a>
+                        <span>and</span>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Initialization
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Initialize animations immediately when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            initAnimations();
+            initSliders();
+        });
+
+        function initAnimations() {
+            // Header Animations
+            gsap.timeline()
+                .to('.logo', { opacity: 1, y: 0, duration: 0.8, ease: 'power2.out' })
+                .to('.nav-links li', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.6, 
+                    stagger: 0.1, 
+                    ease: 'power2.out' 
+                }, '-=0.4');
+
+            // Hero Section Animations
+            const heroTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top center',
+                    end: 'bottom center',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            heroTl
+                .to('.hero h1', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 1.2, 
+                    ease: 'power3.out' 
+                })
+                .to('.hero p', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 1, 
+                    ease: 'power2.out' 
+                }, '-=0.8')
+                .to('.cta-button', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.8, 
+                    ease: 'power2.out' 
+                }, '-=0.6')
+                .to('.metric-item', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.8, 
+                    stagger: 0.2, 
+                    ease: 'power2.out',
+                    onComplete: animateCounters
+                }, '-=0.4');
+
+            // Mission Section Animations
+            const missionTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.mission',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            missionTl
+                .to('.mission-text h2', { 
+                    opacity: 1, 
+                    x: 0, 
+                    duration: 1, 
+                    ease: 'power2.out' 
+                })
+                .to('.mission-text p', { 
+                    opacity: 1, 
+                    x: 0, 
+                    duration: 0.8, 
+                    ease: 'power2.out' 
+                }, '-=0.6')
+                .to('.feature-list-item', { 
+                    opacity: 1, 
+                    x: 0, 
+                    duration: 0.8, 
+                    stagger: 0.15, 
+                    ease: 'power2.out' 
+                }, '-=0.4');
+
+            // Team Section Animations
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.team',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            })
+            .to('.team h2', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.8, 
+                ease: 'power2.out' 
+            })
+            .to('.team-subtitle', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.6, 
+                ease: 'power2.out' 
+            }, '-=0.4')
+            .to('.team-member', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.8, 
+                stagger: 0.2, 
+                ease: 'power2.out' 
+            }, '-=0.2');
+
+            // Testimonials Section Animations
+            const testimonialsTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.testimonials',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+
+            testimonialsTl
+                .to('.testimonials-hero h2', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 1, 
+                    ease: 'power2.out' 
+                })
+                .to('.testimonials-hero .hero-subtitle', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.8, 
+                    ease: 'power2.out' 
+                }, '-=0.6')
+                .to('.trust-features', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.8, 
+                    ease: 'power2.out' 
+                }, '-=0.4')
+                .to('.customer-stories', { 
+                    opacity: 1, 
+                    y: 0, 
+                    duration: 0.8, 
+                    ease: 'power2.out' 
+                }, '-=0.4');
+
+            // News Section Animations
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.news',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            })
+            .to('.news h2', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.8, 
+                ease: 'power2.out' 
+            })
+            .to('.news-subtitle', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.6, 
+                ease: 'power2.out' 
+            }, '-=0.4')
+            .to('.news-card', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.8, 
+                stagger: 0.2, 
+                ease: 'power2.out' 
+            }, '-=0.2');
+
+            // FAQ Section Animations
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.faq',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            })
+            .to('.faq h2', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.8, 
+                ease: 'power2.out' 
+            })
+            .to('.faq-item', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.6, 
+                stagger: 0.1, 
+                ease: 'power2.out' 
+            }, '-=0.4');
+
+            // Footer Animations
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: '.newsletter-section',
+                    start: 'top 90%',
+                    toggleActions: 'play none none reverse'
+                }
+            })
+            .to('.newsletter-content h3, .newsletter-form', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.6, 
+                stagger: 0.1,
+                ease: 'power2.out' 
+            })
+            .to('.footer-column', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.6, 
+                stagger: 0.1, 
+                ease: 'power2.out' 
+            }, '-=0.4')
+            .to('.footer-left, .footer-center, .footer-right', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.4, 
+                stagger: 0.1, 
+                ease: 'power2.out' 
+            }, '-=0.2')
+            .to('.copyright-section', { 
+                opacity: 1, 
+                y: 0, 
+                duration: 0.6, 
+                ease: 'power2.out' 
+            }, '-=0.2');
+        }
+
+        function initSliders() {
+            // Premium Hero iPhone Showcase
+            let currentHeroSlide = 0;
+            const heroSlides = document.querySelectorAll('.hero-screen-slide');
+            const heroDots = document.querySelectorAll('.hero-slide-dot');
+            
+            function updateHeroSlide(index) {
+                // Update slides
+                heroSlides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                
+                // Update dots
+                heroDots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+            
+            function showNextHeroSlide() {
+                currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+                updateHeroSlide(currentHeroSlide);
+            }
+            
+            // Auto-slide every 5 seconds
+            let heroInterval = setInterval(showNextHeroSlide, 5000);
+            
+            // Manual dot navigation
+            heroDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    currentHeroSlide = index;
+                    updateHeroSlide(currentHeroSlide);
+                    
+                    // Reset auto-slide timer
+                    clearInterval(heroInterval);
+                    heroInterval = setInterval(showNextHeroSlide, 5000);
+                });
+            });
+
+            // Mission iPhone Showcase
+            let currentShowcaseSlide = 0;
+            const showcaseSlides = document.querySelectorAll('.iphone-showcase-slide');
+            
+            function showNextShowcaseSlide() {
+                showcaseSlides[currentShowcaseSlide].classList.remove('active');
+                currentShowcaseSlide = (currentShowcaseSlide + 1) % showcaseSlides.length;
+                showcaseSlides[currentShowcaseSlide].classList.add('active');
+            }
+            
+            setInterval(showNextShowcaseSlide, 4000);
+        }
+
+        // Counter Animation Function
+        function animateCounters() {
+            const counters = document.querySelectorAll('.metric-number, .trust-metric');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count')) || parseInt(counter.textContent.replace(/[^\d]/g, ''));
+                const isFloat = counter.textContent.includes('4.9');
+                
+                gsap.to({ value: 0 }, {
+                    value: isFloat ? 4.9 : target,
+                    duration: 2.5,
+                    ease: 'power2.out',
+                    onUpdate: function() {
+                        let currentValue = this.targets()[0].value;
+                        if (isFloat) {
+                            counter.textContent = currentValue.toFixed(1) + '★';
+                        } else {
+                            const suffix = counter.textContent.includes('K+') ? 'K+' : 
+                                         counter.textContent.includes('%') ? '%' : 
+                                         counter.textContent.includes('+') ? '+' : '';
+                            counter.textContent = Math.floor(currentValue) + suffix;
+                        }
+                    }
+                });
+            });
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    gsap.to(window, {
+                        duration: 1.5,
+                        scrollTo: target,
+                        ease: 'power2.inOut'
+                    });
+                }
+            });
+        });
+
+        // Scroll Top Button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        
+        ScrollTrigger.create({
+            start: 'top -300',
+            end: 99999,
+            toggleClass: { className: 'visible', targets: scrollTopBtn }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            gsap.to(window, {
+                duration: 1.5,
+                scrollTo: 0,
+                ease: 'power2.inOut'
+            });
+        });
+
+        // Mobile Menu
+        document.querySelector('.mobile-menu').addEventListener('click', () => {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+            
+            if (navLinks.classList.contains('active')) {
+                gsap.from('.nav-links li', {
+                    opacity: 0,
+                    y: 20,
+                    duration: 0.4,
+                    stagger: 0.1,
+                    ease: 'power2.out'
+                });
+            }
+        });
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item && otherItem.classList.contains('active')) {
+                        otherItem.classList.remove('active');
+                        gsap.to(otherItem.querySelector('.faq-icon'), {
+                            rotation: 0,
+                            duration: 0.3,
+                            ease: 'power2.inOut'
+                        });
+                    }
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                    gsap.set(item.querySelector('.faq-answer'), { height: 'auto' });
+                    const height = item.querySelector('.faq-answer').offsetHeight;
+                    gsap.fromTo(item.querySelector('.faq-answer'), 
+                        { height: 0, paddingTop: 0, paddingBottom: 0 },
+                        { height: height, paddingTop: '2rem', paddingBottom: '2rem', duration: 0.4, ease: 'power2.inOut' }
+                    );
+                    gsap.to(item.querySelector('.faq-icon'), {
+                        rotation: 45,
+                        duration: 0.4,
+                        ease: 'power2.inOut'
+                    });
+                } else {
+                    item.classList.remove('active');
+                    gsap.to(item.querySelector('.faq-answer'), {
+                        height: 0,
+                        paddingTop: 0,
+                        paddingBottom: 0,
+                        duration: 0.4,
+                        ease: 'power2.inOut'
+                    });
+                    gsap.to(item.querySelector('.faq-icon'), {
+                        rotation: 0,
+                        duration: 0.4,
+                        ease: 'power2.inOut'
+                    });
+                }
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = e.target.querySelector('.newsletter-input');
+            const button = e.target.querySelector('.newsletter-button');
+            
+            if (input.value.trim()) {
+                gsap.to(button, {
+                    scale: 0.95,
+                    duration: 0.1,
+                    yoyo: true,
+                    repeat: 1,
+                    onComplete: () => {
+                        button.textContent = 'Subscribed!';
+                        button.style.background = '#34d399';
+                        input.value = '';
+                        
+                        setTimeout(() => {
+                            button.textContent = 'Subscribe';
+                            button.style.background = '#007aff';
+                        }, 2500);
+                    }
+                });
+            }
+        });
+
+        // Header scroll effect
+        ScrollTrigger.create({
+            start: 'top -100',
+            end: 99999,
+            onUpdate: (self) => {
+                const header = document.querySelector('header');
+                if (self.direction === -1) {
+                    gsap.to(header, { y: 0, duration: 0.3 });
+                } else {
+                    gsap.to(header, { y: -100, duration: 0.3 });
+                }
+                
+                if (self.progress > 0) {
+                    header.style.background = 'rgba(251, 251, 253, 0.95)';
+                    header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'rgba(251, 251, 253, 0.8)';
+                    header.style.boxShadow = 'none';
+                }
+            }
+        });
+
+        // Advanced Parallax Effects
+        gsap.to('.hero-main-phone', {
+            y: -50,
+            rotation: 2,
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top center',
+                end: 'bottom center',
+                scrub: 1
+            }
+        });
+
+        // Background phones parallax
+        gsap.to('.hero-bg-phone:nth-child(1)', {
+            y: -30,
+            x: 10,
+            rotation: 1,
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top center',
+                end: 'bottom center',
+                scrub: 1.5
+            }
+        });
+
+        gsap.to('.hero-bg-phone:nth-child(2)', {
+            y: -40,
+            x: -10,
+            rotation: -1,
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top center',
+                end: 'bottom center',
+                scrub: 1.2
+            }
+        });
+
+        // Floating chips parallax
+        gsap.to('.hero-floating-chip', {
+            y: -20,
+            rotation: 1,
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top center',
+                end: 'bottom center',
+                scrub: 0.8,
+                stagger: 0.2
+            }
+        });
+
+        // Mission showcase parallax
+        gsap.to('.iphone-showcase', {
+            y: -30,
+            rotation: 1,
+            scrollTrigger: {
+                trigger: '.mission',
+                start: 'top center',
+                end: 'bottom center',
+                scrub: 1
+            }
+        });
+
+        // Card hover micro-interactions
+        document.querySelectorAll('.news-card, .team-member, .customer-story, .trust-feature').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                gsap.to(card, {
+                    scale: 1.02,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            card.addEventListener('mouseleave', () => {
+                gsap.to(card, {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+
+        // Refresh ScrollTrigger on resize
+        window.addEventListener('resize', () => {
+            ScrollTrigger.refresh();
+        });
+
+        // Magnetic cursor effect for buttons
+        document.querySelectorAll('.cta-button, .newsletter-button, .social-links a').forEach(button => {
+            button.addEventListener('mousemove', (e) => {
+                const rect = button.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                
+                gsap.to(button, {
+                    x: x * 0.2,
+                    y: y * 0.2,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+
+            button.addEventListener('mouseleave', () => {
+                gsap.to(button, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
